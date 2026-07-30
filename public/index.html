@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Судлаачдын Бүтээлийн Портал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-mark">SB</div>
+    <div>
+      <div class="brand-title">Бүтээлийн Портал</div>
+      <div class="brand-sub">Research Portal</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Үндсэн</div>
+    <a class="nav-item active" data-page="home" href="#">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+      Хянах самбар
+    </a>
+    <a class="nav-item" data-page="authors" href="#">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      Судлаачид
+    </a>
+    <a class="nav-item" data-page="documents" href="#">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+      Бүтээлийн сан
+    </a>
+    <div class="nav-section">Шинжилгээ</div>
+    <a class="nav-item" data-page="affiliations" href="#">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+      Байгууллагууд
+    </a>
+    <a class="nav-item" data-page="reports" href="#">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+      Тайлан &amp; Шинжилгээ
+    </a>
+    <a class="nav-item" data-page="compare" href="#">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+      Харьцуулалт
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sf-kpi">
+      <div class="sfk"><span class="sfk-val" id="sbAuthors">103</span><span class="sfk-lbl">Судлаач</span></div>
+      <div class="sfk"><span class="sfk-val" id="sbDocs">4,201</span><span class="sfk-lbl">Бүтээл</span></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN SHELL -->
+<div class="shell">
+  <header class="topbar">
+    <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
+
+    <!-- Search with name/surname filter -->
+    <div class="topbar-search-wrap" style="position:relative;flex:1;max-width:520px;display:flex;align-items:center;gap:6px">
+      <div class="search-by-btns">
+        <button class="search-by-btn active" data-by="all">Бүгд</button>
+        <button class="search-by-btn" data-by="ner">Нэр</button>
+        <button class="search-by-btn" data-by="ovog">Овог</button>
+      </div>
+      <div class="topbar-search" style="flex:1">
+        <span class="ts-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input id="topSearch" type="text" placeholder="Судлаачийн нэр хайх..." autocomplete="off">
+        <div class="ts-drop" id="topDrop"></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div id="syncStatusBar"></div>
+      <div class="year-filter">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text3)"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <select id="yearFrom" onchange="applyYearFilter()"><option value="">Эхний он</option></select>
+        <span style="color:var(--text3);font-size:11px">—</span>
+        <select id="yearTo" onchange="applyYearFilter()"><option value="">Сүүлийн он</option></select>
+        <button class="yr-clear" onclick="clearYearFilter()">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ══ НҮҮР ══ -->
+    <section class="page active" id="page-home">
+      <div class="page-hero">
+        <div class="hero-eyebrow">Монгол Улсын судалгааны мэдээллийн сан</div>
+        <h1 class="hero-title">Судлаачдын Бүтээлийн<br><span class="accent">Мэдээллийн Портал</span></h1>
+        <p class="hero-desc">Монгол судлаачдын Scopus-д бүртгэлтэй бүтээл, ишлэл, h-индексийн нэгдсэн мэдээллийн сан</p>
+      </div>
+      <div class="kpi-row" id="kpiRow"></div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dc-hd">
+            <span class="dc-title">Жилийн бүтээлийн тоо</span>
+            <div class="dc-actions">
+              <button class="dc-btn active" onclick="setYearChartType('bar',this)">Баганан</button>
+              <button class="dc-btn" onclick="setYearChartType('line',this)">Шугаман</button>
+            </div>
+          </div>
+          <div class="bar-scroll-wrap"><canvas id="yearBarChart" height="160"></canvas></div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-hd"><span class="dc-title">Хэвлэлийн төрөл</span></div>
+          <div class="donut-wrap">
+            <canvas id="typeDonut" width="140" height="140"></canvas>
+            <div id="typeDonutLeg"></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-row">
+        <span class="section-title">Шилдэг судлаачид</span>
+        <button class="see-all" data-page="authors">Бүгдийг харах →</button>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>#</th><th>Судлаач</th><th>Байгууллага</th><th class="tc">Бүтээл</th><th class="tc">Иш татагдсан</th><th class="tc">H</th></tr></thead>
+          <tbody id="homeTopTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ СУДЛААЧИД ══ -->
+    <section class="page" id="page-authors">
+      <div class="page-hd">
+        <div><h2>Судлаачид</h2><p>Нийт <b id="authTotal">—</b> судлаач</p></div>
+        <div class="page-hd-actions">
+          <button class="export-btn" onclick="exportCSV('authors')">⬇ CSV</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="tb-search" style="flex:2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="authSearch" type="text" placeholder="Нэр эсвэл овгоор хайх...">
+        </div>
+        <div class="tb-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input id="authNer" type="text" placeholder="Нэрээр...">
+        </div>
+        <div class="tb-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <input id="authOvog" type="text" placeholder="Овгоор...">
+        </div>
+        <select id="authAffil"><option value="">Бүх байгууллага</option></select>
+        <select id="authSortSel">
+          <option value="cited_by_count">Иш татагдсанаар</option>
+          <option value="doc_count">Бүтээлийн тоогоор</option>
+          <option value="h_index">H-индексээр</option>
+        </select>
+        <button class="cmp-add-btn" id="cmpModeBtn" onclick="toggleCompareMode()">+ Харьцуулах</button>
+      </div>
+      <div class="compare-tray" id="compareTray" style="display:none">
+        <span class="ct-label">Харьцуулах:</span>
+        <div id="ctSlots" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+        <button class="ct-go" onclick="goCompare()">Харьцуулах →</button>
+        <button class="ct-clear" onclick="clearCompare()">✕</button>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr>
+            <th></th><th>#</th><th>Судлаач</th><th>Байгууллага</th>
+            <th class="tc sortable" onclick="setAuthSort('doc_count')">Бүтээл ↕</th>
+            <th class="tc sortable" onclick="setAuthSort('cited_by_count')">Иш татагдсан ↕</th>
+            <th class="tc sortable" onclick="setAuthSort('h_index')">H ↕</th>
+            <th class="tc"></th>
+          </tr></thead>
+          <tbody id="authTbody"></tbody>
+        </table>
+        <div class="pager" id="authPager"></div>
+      </div>
+    </section>
+
+    <!-- ══ БҮТЭЭЛИЙН САН ══ -->
+    <section class="page" id="page-documents">
+      <div class="page-hd">
+        <div><h2>Бүтээлийн сан</h2><p>Нийт <b id="docTotal">—</b> бүтээл</p></div>
+        <div class="page-hd-actions">
+          <button class="export-btn" onclick="exportCSV('documents')">⬇ CSV</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="tb-search" style="flex:2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="docSearch" type="text" placeholder="Гарчиг, сэтгүүлээр хайх...">
+        </div>
+        <select id="docType">
+          <option value="">Бүх төрөл</option>
+          <option value="Journal">Journal</option>
+          <option value="Conference Paper">Conference Paper</option>
+          <option value="Book Chapter">Book Chapter</option>
+          <option value="Review">Review</option>
+        </select>
+        <select id="docSort">
+          <option value="cite_count">Иш татагдсанаар</option>
+          <option value="cover_date">Огноогоор</option>
+        </select>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Гарчиг</th><th>Сэтгүүл</th><th>Төрөл</th><th class="tc">Он</th><th class="tc">Иш</th><th class="tc">DOI</th></tr></thead>
+          <tbody id="docTbody"></tbody>
+        </table>
+        <div class="pager" id="docPager"></div>
+      </div>
+    </section>
+
+    <!-- ══ БАЙГУУЛЛАГУУД ══ -->
+    <section class="page" id="page-affiliations">
+      <div class="page-hd">
+        <div><h2>Байгууллагууд</h2><p>Судалгааны байгууллага, их сургуулиудын харьцуулсан мэдээлэл</p></div>
+        <div class="page-hd-actions">
+          <select id="affilSort" style="background:var(--bg2);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;padding:7px 10px;outline:none">
+            <option value="total_cited">Нийт ишээр</option>
+            <option value="total_docs">Бүтээлийн тоогоор</option>
+            <option value="author_count">Судлаачийн тоогоор</option>
+            <option value="avg_h">H-индекс дундажаар</option>
+            <option value="cite_per_doc">Иш/бүтээл харьцаагаар</option>
+          </select>
+        </div>
+      </div>
+      <div class="affil-grid" id="affilGrid"></div>
+    </section>
+
+    <!-- ══ ТАЙЛАН ══ -->
+    <section class="page" id="page-reports">
+      <div class="page-hd">
+        <div><h2>Тайлан &amp; Шинжилгээ</h2><p>Судалгааны идэвхжилтийн нарийвчилсан тайлан, диаграм</p></div>
+        <div class="page-hd-actions">
+          <button class="export-btn" onclick="exportCurrentReport()">⬇ CSV тайлан</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+        <div class="report-tabs" id="reportTabs" style="margin-bottom:0">
+          <button class="rtab active" data-rtype="overview">Ерөнхий тойм</button>
+          <button class="rtab" data-rtype="affiliation">Байгууллага</button>
+          <button class="rtab" data-rtype="yearly">Жилийн тайлан</button>
+          <button class="rtab" data-rtype="top">Top 20</button>
+          <button class="rtab" data-rtype="journals">Сэтгүүлүүд</button>
+          <button class="rtab" data-rtype="hindex">H-индекс</button>
+          <button class="rtab" data-rtype="growth">Өсөлтийн тайлан</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--surface2);border:1.5px solid var(--border);border-radius:9px;padding:4px 10px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text3)"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <select id="reportAffilFilter" onchange="applyReportAffilFilter()" style="background:none;border:none;color:var(--text);font-size:11.5px;outline:none;cursor:pointer">
+            <option value="">Бүх байгууллага</option>
+          </select>
+        </div>
+      </div>
+      <div id="reportContent"></div>
+    </section>
+
+    <!-- ══ ХАРЬЦУУЛАЛТ ══ -->
+    <section class="page" id="page-compare">
+      <div class="page-hd">
+        <div><h2>Судлаачдын харьцуулалт</h2><p>2–4 судлаачийн гүйцэтгэлийн харьцуулсан шинжилгээ</p></div>
+      </div>
+      <div id="compareContent">
+        <div class="empty-state">
+          <div class="es-icon">⇄</div>
+          <div class="es-title">Харьцуулалт хоосон байна</div>
+          <div class="es-desc">Судлаачид хэсгээс <b>+ Харьцуулах</b> горим дарж судлаачдаа сонгоно уу</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ СУДЛААЧИЙН ДЭЛГЭРЭНГҮЙ ══ -->
+    <section class="page" id="page-author">
+      <div class="author-topbar">
+        <button class="back-btn" id="backBtn">← Буцах</button>
+        <button class="action-btn" onclick="addToCmpFromDetail()">+ Харьцуулалтад нэмэх</button>
+      </div>
+      <div class="author-layout">
+        <div class="author-side" id="authorSide"></div>
+        <div class="author-main" id="authorMain"></div>
+      </div>
+    </section>
+
+    <!-- ══ БАЙГУУЛЛАГЫН ДЭЛГЭРЭНГҮЙ ══ -->
+    <section class="page" id="page-affil-detail">
+      <div class="author-topbar">
+        <button class="back-btn" id="affilBackBtn">← Буцах</button>
+      </div>
+      <div class="author-layout">
+        <div class="author-side" id="affilSide"></div>
+        <div class="author-main" id="affilMain"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>

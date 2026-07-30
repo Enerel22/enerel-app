@@ -1,0 +1,14 @@
+{
+  "name": "enerel-research-portal",
+  "version": "2.0.0",
+  "description": "ЭНЭРЭЛ — Судлаачдын Бүтээлийн Портал (Node.js 22 built-in only)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {}
+}
